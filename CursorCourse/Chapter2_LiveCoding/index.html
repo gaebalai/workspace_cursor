@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>데이터 비주얼라이저 - Cursor 라이브 코딩</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>실시간 데이터 비주얼라이저</h1>
+            <p>Cursor AI와 함께 대화형 웹 앱을 만들어보세요!</p>
+        </header>
+
+        <main>
+            <section class="controls">
+                <h2>제어판</h2>
+                <div class="button-group">
+                    <button id="generate-btn" class="btn btn-primary">
+                        <span class="icon">📊</span>
+                        데이터 생성
+                    </button>
+                    <button id="clear-btn" class="btn btn-secondary">
+                        <span class="icon">🗑️</span>
+                        지우기
+                    </button>
+                    <button id="animate-btn" class="btn btn-accent">
+                        <span class="icon">▶️</span>
+                        애니메이션
+                    </button>
+                </div>
+                
+                <div class="settings">
+                    <label for="data-count">데이터수:</label>
+                    <input type="range" id="data-count" min="5" max="20" value="10">
+                    <span id="count-display">10</span>
+                </div>
+            </section>
+
+            <section class="visualization">
+                <h2>시각화 영역</h2>
+                <div id="chart-container">
+                    <svg id="chart" viewBox="0 0 800 400"></svg>
+                </div>
+                <div id="stats" class="stats-panel">
+                    <div class="stat-item">
+                        <span class="label">평균:</span>
+                        <span id="avg-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">최대값:</span>
+                        <span id="max-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">최소값:</span>
+                        <span id="min-value">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="code-preview">
+                <h2>코드 미리보기</h2>
+                <div class="tabs">
+                    <button class="tab active" data-tab="html">HTML</button>
+                    <button class="tab" data-tab="css">CSS</button>
+                    <button class="tab" data-tab="js">JavaScript</button>
+                </div>
+                <div id="code-display" class="code-display">
+                    <pre><code id="code-content"></code></pre>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Cursor AI Live Coding Demo - Chapter 2</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

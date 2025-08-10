@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎯 WorkSpace - 완전한 환경 설정</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎯 WorkSpace - 환경 설정</h1>
+        <h2>완전한 환경 설정 도구</h2>
+        <p class="subtitle">
+          교육 및 학습을 위한 완전한 개발 환경을 한 번에 구축! 🚀
+        </p>
+      </header>
+
+      <main>
+        <section class="intro">
+          <h3>📋 이 도구로 구축된 환경</h3>
+          <div class="environment-overview">
+            <div class="env-item">
+              <span class="check">✅</span>
+              <strong>Cursor IDE</strong> - Project Rules、Indexing Docs、MCP
+              설정
+            </div>
+            <div class="env-item">
+              <span class="check">✅</span>
+              <strong>VSCode 확장 기능</strong> - 15개 이상의 필수 확장 기능
+              자동 설치
+            </div>
+            <div class="env-item">
+              <span class="check">✅</span>
+              <strong>Marp 환경</strong> - 슬라이드 작성 환겨（CLI、설정、샘플）
+            </div>
+            <div class="env-item">
+              <span class="check">✅</span>
+              <strong>Jupyter 환경</strong> - 데이터 분석 환겨（Python、커널
+              설정）
+            </div>
+            <div class="env-item">
+              <span class="check">✅</span>
+              <strong>MCP 서버 그룹</strong> - 9개의 MCP
+              서버（GitHub、Slack、시간 등）
+            </div>
+            <div class="env-item">
+              <span class="check">✅</span>
+              <strong>보안 설정</strong> - Git hooks、API 키 관리、초보자 보호
+            </div>
+          </div>
+        </section>
+
+        <section class="quick-setup">
+          <h3>🚀 퀵 설정（권장）</h3>
+          <div class="setup-options">
+            <div class="setup-card recommended">
+              <h4>🎯 완전한 환경 설정</h4>
+              <p>모든 환경을 자동으로 구축（교육 및 학습에 적합）</p>
+              <button class="setup-btn primary" id="complete-setup-btn">
+                <span class="icon">🚀</span>
+                <span class="label">완전한 환경 설정 시작</span>
+              </button>
+              <div class="setup-info">
+                <small>실행 내용: setup_complete_environment.sh</small>
+                <small>소요 시간: 약 5-10분</small>
+              </div>
+            </div>
+
+            <div class="setup-card">
+              <h4>⚡ 기본 설정</h4>
+              <p>Cursor 설정과 MCP 시간 서버만</p>
+              <button class="setup-btn secondary" id="basic-setup-btn">
+                <span class="icon">⚙️</span>
+                <span class="label">기본 설정 시작</span>
+              </button>
+              <div class="setup-info">
+                <small>실행 내용: setup_cursor_environment.sh</small>
+                <small>소요 시간: 약 2-3분</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="setup-progress" class="setup-progress hidden">
+          <h3>📊 설정 진행 상태</h3>
+          <div class="progress-container">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text" id="progress-text">준비 중...</div>
+          </div>
+          <div class="progress-steps" id="progress-steps"></div>
+        </section>
+
+        <section id="terminal-output" class="terminal-output hidden">
+          <h3>💻 실행 로그</h3>
+          <div class="terminal">
+            <pre id="terminal-content"></pre>
+          </div>
+        </section>
+
+        <section class="directory-structure">
+          <h3>📁 프로젝트 구조</h3>
+          <div class="structure-preview">
+            <pre>
+SampleCursorProject/
+├── 📂 .cursor/          # Cursor IDE 설정
+├── 📂 .vscode/          # 에디터 설정
+├── 📂 config/           # 각종 설정 파일
+├── 📂 docs/             # 문서
+├── 📂 samples/          # 샘플 파일
+├── 📂 CursorCourse/     # 학습 콘텐츠
+├── 📂 ObsidianVault/    # 템플릿 집합
+├── 📂 mcp-time/         # MCP 시간 서버
+└── 📂 scripts/          # 유틸리티</pre
+            >
+          </div>
+        </section>
+
+        <section class="manual-setup">
+          <h3>🔧 수동 설정</h3>
+          <div class="os-selection">
+            <p>OS를 선택하여 수동 설정 단계를 확인하세요:</p>
+            <div class="os-buttons">
+              <button class="os-btn" id="mac-btn" data-os="mac">
+                <span class="icon">🍎</span>
+                <span class="label">Mac</span>
+              </button>
+              <button class="os-btn" id="windows-btn" data-os="windows">
+                <span class="icon">🪟</span>
+                <span class="label">Windows</span>
+              </button>
+              <button class="os-btn" id="linux-btn" data-os="linux">
+                <span class="icon">🐧</span>
+                <span class="label">Linux</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="setup-guide" class="setup-guide hidden">
+          <h3>📖 수동 설정 단계</h3>
+          <div id="guide-content"></div>
+        </section>
+
+        <section class="next-steps hidden" id="next-steps">
+          <h3>🎉 설정 완료！다음 단계</h3>
+          <ol class="next-steps-list">
+            <li>
+              <strong>환경 변수 설정</strong>
+              <code>cp config/env.local.template .env.local</code>
+              <p>API 키를 설정하세요</p>
+            </li>
+            <li>
+              <strong>Cursor 다시 시작</strong>
+              <p>설정을 반영하기 위해 Cursor를 종료하고 다시 시작</p>
+            </li>
+            <li>
+              <strong>샘플 확인</strong>
+              <p>samples/디렉토리에서 Marp 또는 Jupyter 샘플을 확인</p>
+            </li>
+            <li>
+              <strong>학습 시작！</strong>
+              <p>ObsidianVault/Templates/의 0001부터 순서대로 학습</p>
+            </li>
+          </ol>
+        </section>
+      </main>
+
+      <footer>
+        <p>🎯 SampleCursorProject - Cursor IDE 학습 환경</p>
+        <p>gaebalai/cursorrules v2 기반 | 초보자 안전 설정</p>
+        <p class="update-time">최종 업데이트: 2025-07-18 22:45:00 KST</p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

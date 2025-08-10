@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "documents": [
+    {
+      "name": "프로젝트 개요",
+      "path": "README.md",
+      "description": "SampleCursorProject의 전체 개요"
+    },
+    {
+      "name": "Cursor 초보자 가이드",
+      "path": "cursor_beginner_guide.md",
+      "description": "Cursor AI의 기본적인 사용 방법"
+    },
+    {
+      "name": "안전가이드라인",
+      "path": "안전가이드라인.md",
+      "description": "초보자를 위한 안전한 작업 가이드"
+    },
+    {
+      "name": "의사록 템플릿",
+      "path": "ObsidianVault/Templates/0002_의사록작성템플릿.md",
+      "description": "의사록 작성의 표준 템플릿"
+    },
+    {
+      "name": "Marp 작성 가이드",
+      "path": "CursorCourse/Chapter1_Documentation/marp_creation_guide.md",
+      "description": "Marp 슬라이드 작성 방법"
+    },
+    {
+      "name": "요구사항 정의 가이드라인",
+      "path": "ObsidianVault/Templates/0003_요구사항정의가이드라인.md",
+      "description": "요구사항 정의서 작성 가이드"
+    },
+    {
+      "name": "MCP 타임 서버",
+      "path": "mcp-time/README.md",
+      "description": "타임스탬프 제공 MCP 서버"
+    }
+  ]
+}

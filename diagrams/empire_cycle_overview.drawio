@@ -1,0 +1,132 @@
+<mxfile host="65bd71144e">
+    <diagram name="제국의 흥망 사이클 전체도" id="empire-cycle-overview">
+        <mxGraphModel dx="1306" dy="827" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="제국의 흥망 사이클 (빅 사이클)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="30" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="dutch-empire" value="&lt;div&gt;네덜란드 제국&lt;/div&gt;&lt;div&gt;17세기&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="150" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="british-empire" value="&lt;div&gt;대영제국&lt;/div&gt;&lt;div&gt;18-19세기&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="400" y="150" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="american-empire" value="&lt;div&gt;미국 제국&lt;/div&gt;&lt;div&gt;20-21세기&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="150" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="chinese-empire" value="&lt;div&gt;중국 제국&lt;/div&gt;&lt;div&gt;21세기～&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="800" y="150" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="rising-phase" value="상승단계" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#FBC02D;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="300" width="100" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="peak-phase" value="피크 단계" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#FBC02D;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="300" width="100" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="decline-phase" value="쇠퇴 단계" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#FBC02D;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="300" width="100" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="war-victory" value="&lt;div&gt;전쟁에&lt;/div&gt;&lt;div&gt;승리?&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="180" y="450" width="100" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="fiscal-health" value="&lt;div&gt;재정은&lt;/div&gt;&lt;div&gt;건전한가?&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="450" y="450" width="100" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="internal-conflict" value="&lt;div&gt;내부분쟁은&lt;/div&gt;&lt;div&gt;격화 했니?&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="650" y="450" width="100" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="new-challenger" value="&lt;div&gt;새로운 도전자가&lt;/div&gt;&lt;div&gt;나타났습니까?&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="850" y="450" width="100" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="historical-data" value="&lt;div&gt;역사 데이터&lt;/div&gt;&lt;div&gt;500년&lt;/div&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E0F7FA;strokeColor=#006064;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="600" width="120" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="evaluation-metrics" value="&lt;div&gt;8개의 평가 지표&lt;/div&gt;&lt;div&gt;・교육&lt;/div&gt;&lt;div&gt;· 기술 개발&lt;/div&gt;&lt;div&gt;· 경쟁력&lt;/div&gt;&lt;div&gt;・경제생산&lt;/div&gt;&lt;div&gt;・세계 무역&lt;/div&gt;&lt;div&gt;・군사력&lt;/div&gt;&lt;div&gt;· 금융 센터&lt;/div&gt;&lt;div&gt;· 준비 통화&lt;/div&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E0F7FA;strokeColor=#006064;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="600" width="150" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="external-challenger" value="외부 도전자" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FCE4EC;strokeColor=#AD1457;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1000" y="300" width="30" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="international-situation" value="국제정세" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FCE4EC;strokeColor=#AD1457;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1000" y="450" width="30" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="dutch-to-british" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#333333;strokeWidth=2;" parent="1" source="dutch-empire" target="british-empire" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="british-to-american" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#333333;strokeWidth=2;" parent="1" source="british-empire" target="american-empire" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="american-to-chinese" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#333333;strokeWidth=2;" parent="1" source="american-empire" target="chinese-empire" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rising-to-peak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#333333;strokeWidth=2;" parent="1" source="rising-phase" target="peak-phase" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="peak-to-decline" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#333333;strokeWidth=2;" parent="1" source="peak-phase" target="decline-phase" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="war-to-rising" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#2E7D32;strokeWidth=2;" parent="1" source="war-victory" target="rising-phase" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="fiscal-to-decline" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;strokeColor=#D32F2F;strokeWidth=2;" parent="1" source="fiscal-health" target="decline-phase" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="conflict-to-challenger" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#D32F2F;strokeWidth=2;" parent="1" source="internal-conflict" target="new-challenger" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="historical-to-metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#006064;strokeWidth=2;" parent="1" source="historical-data" target="evaluation-metrics" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="metrics-to-rising" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#006064;strokeWidth=2;" parent="1" source="evaluation-metrics" target="rising-phase" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="challenger-to-new" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#AD1457;strokeWidth=2;" parent="1" source="external-challenger" target="new-challenger" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="situation-to-war" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;strokeColor=#AD1457;strokeWidth=2;" parent="1" source="international-situation" target="war-victory" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="cycle-return" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#7B1FA2;strokeWidth=2;strokeDashArray=5 5;" parent="1" source="new-challenger" target="war-victory" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="900" y="580"/>
+                            <mxPoint x="230" y="580"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="yes-label1" value="Yes" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#2E7D32;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="380" width="30" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="no-label1" value="No" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#D32F2F;" parent="1" vertex="1">
+                    <mxGeometry x="520" y="420" width="30" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="yes-label2" value="Yes" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#D32F2F;" parent="1" vertex="1">
+                    <mxGeometry x="750" y="470" width="30" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="yes-label3" value="Yes" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#D32F2F;" parent="1" vertex="1">
+                    <mxGeometry x="950" y="470" width="30" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-title" value="범례" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="1200" y="150" width="60" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-entity" value="제국·엔티티" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1200" y="190" width="120" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-process" value="프로세스 및 단계" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#FBC02D;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1200" y="240" width="120" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-decision" value="판정·분기" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1200" y="290" width="120" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-data" value="데이터스토어" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E0F7FA;strokeColor=#006064;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1200" y="340" width="120" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-external" value="외부시스템" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FCE4EC;strokeColor=#AD1457;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1245" y="390" width="30" height="30" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

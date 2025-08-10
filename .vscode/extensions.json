@@ -1,0 +1,47 @@
+{
+  "recommendations": [
+    // Marp - Markdown 슬라이드 작성(Cursor 내 미리보기 지원)
+    "marp-team.marp-vscode",
+
+    // Markdown 관련
+    "yzhang.markdown-all-in-one",
+    "bierner.markdown-mermaid",
+    "davidanson.vscode-markdownlint",
+
+    // 한국어 지원
+    "ms-ceintl.vscode-language-pack-ko",
+
+    // 코드 품질
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+
+    // Git
+    "eamodio.gitlens",
+    "mhutchie.git-graph",
+
+    // Python(MCP 서버용)
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+
+    // Jupyter Notebook
+    "ms-toolsai.jupyter",
+    "ms-toolsai.jupyter-keymap",
+    "ms-toolsai.jupyter-renderers",
+    "ms-toolsai.vscode-jupyter-cell-tags",
+    "ms-toolsai.vscode-jupyter-slideshow",
+
+    // Docker
+    "ms-azuretools.vscode-docker",
+
+    // その他便利ツール
+    "streetsidesoftware.code-spell-checker",
+    "wayou.vscode-todo-highlight",
+    "gruntfuggly.todo-tree",
+
+    // Draw.io 통합
+    "hediet.vscode-drawio",
+
+    // CSV 표시
+    "mechatroner.rainbow-csv"
+  ]
+}

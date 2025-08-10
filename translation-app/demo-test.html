@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>번역 앱 Demo Test</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        line-height: 1.6;
+      }
+      .container {
+        background: #f5f5f5;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+      textarea {
+        width: 100%;
+        height: 100px;
+        margin: 10px 0;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+      button {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      button:hover {
+        background: #0056b3;
+      }
+      button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+      .results {
+        margin-top: 20px;
+      }
+      .result-item {
+        background: white;
+        margin: 10px 0;
+        padding: 15px;
+        border-radius: 4px;
+        border-left: 4px solid #007bff;
+      }
+      .result-label {
+        font-weight: bold;
+        color: #007bff;
+        margin-bottom: 8px;
+      }
+      .loading {
+        color: #666;
+        font-style: italic;
+      }
+      .error {
+        color: #dc3545;
+        background: #f8d7da;
+        border-left-color: #dc3545;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🌟 3단계 번역 앱 - Demo Test</h1>
+    <p>
+      한국어를 '격식체・보통체・부드러운체'의 3가지 톤으로 영어로 번역합니다
+    </p>
+
+    <div class="container">
+      <h2>📝 翻訳テスト</h2>
+      <textarea
+        id="inputText"
+        placeholder="번역하고 싶은 한국어를 입력해주세요..."
+      >
+      안녕하세요! 오늘 날씨가 좋네요. 같이 커피 한잔 어때요?</textarea
+      >
+      <br />
+      <label for="provider">LLM 프로바이더:</label>
+      <select id="provider">
+        <option value="openai">OpenAI (GPT-4)</option>
+        <option value="claude">Claude (Anthropic)</option>
+      </select>
+      <br /><br />
+      <button onclick="translateText()" id="translateBtn">🚀 번역하기</button>
+      <button onclick="clearResults()" id="clearBtn">🗑️ 지우기</button>
+    </div>
+
+    <div id="results" class="results"></div>
+
+    <div class="container">
+      <h2>🧪 테스트 케이스</h2>
+      <button onclick="runTestCase(1)">테스트1: 일상 대화</button>
+      <button onclick="runTestCase(2)">테스트2: 비즈니스 문서</button>
+      <button onclick="runTestCase(3)">테스트3: 기술 문서</button>
+    </div>
+
+    <script>
+      const testCases = {
+        1: "안녕하세요! 오늘 날씨가 좋네요. 같이 커피 한잔 어때요?",
+        2: "오늘의 소식들을 안내해드립니다. 주식시장은 오늘 급반등을 찾아 올라갔습니다. 금융투자에서는 금융시장의 방향성을 봤습니다.",
+        3: "이번 프로젝트에서는 머신러닝 모델의 정확도를 높이기 위해 데이터 전처리와 하이퍼파라미터 조정을 수행하고, 교차 검증을 통해 평가를 실시했습니다.",
+      };
+
+      async function translateText() {
+        const inputText = document.getElementById("inputText").value.trim();
+        const provider = document.getElementById("provider").value;
+        const resultsDiv = document.getElementById("results");
+        const translateBtn = document.getElementById("translateBtn");
+
+        if (!inputText) {
+          alert("번역하고 싶은 텍스트를 입력해주세요");
+          return;
+        }
+
+        // 번역 버튼을 비활성화
+        translateBtn.disabled = true;
+        translateBtn.textContent = "🔄 번역중...";
+
+        // 로딩 표시
+        resultsDiv.innerHTML = `
+                <div class="result-item loading">
+                    <div class="result-label">번역중...</div>
+                    <div>처리중입니다. 잠시만 기다려주세요...</div>
+                </div>
+            `;
+
+        try {
+          const response = await fetch("/api/translate", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              text: inputText,
+              provider: provider,
+            }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.error || "번역에 실패했습니다");
+          }
+
+          // 결과 표시
+          let resultsHTML = "<h3>✨ 번역 결과</h3>";
+
+          if (data.demo) {
+            resultsHTML += `<div class="result-item" style="border-left-color: #ffc107; background: #fff3cd;">
+                        <div class="result-label">📢 Demo Mode</div>
+                        <div>${data.message}</div>
+                    </div>`;
+          }
+
+          const toneLabels = {
+            formal: "📄 격식체",
+            normal: "📋 보통체",
+            casual: "💬 부드러운체",
+          };
+
+          Object.entries(data.translations).forEach(([tone, translation]) => {
+            resultsHTML += `
+                        <div class="result-item">
+                            <div class="result-label">${toneLabels[tone]}</div>
+                            <div>${translation}</div>
+                            <button onclick="copyToClipboard('${translation.replace(
+                              /'/g,
+                              "\\'"
+                            )}')" style="margin-top: 8px; font-size: 12px; padding: 4px 8px;">📋 복사</button>
+                        </div>
+                    `;
+          });
+
+          resultsDiv.innerHTML = resultsHTML;
+        } catch (error) {
+          console.error("Translation error:", error);
+          resultsDiv.innerHTML = `
+                    <div class="result-item error">
+                        <div class="result-label">❌ 오류</div>
+                        <div>${error.message}</div>
+                    </div>
+                `;
+        } finally {
+          // 번역 버튼을 활성화
+          translateBtn.disabled = false;
+          translateBtn.textContent = "🚀 번역하기";
+        }
+      }
+
+      function clearResults() {
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("inputText").value = "";
+      }
+
+      function runTestCase(testNumber) {
+        document.getElementById("inputText").value = testCases[testNumber];
+        translateText();
+      }
+
+      function copyToClipboard(text) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => {
+            alert("클립보드에 복사했습니다!");
+          })
+          .catch((err) => {
+            console.error("복사에 실패:", err);
+            alert("복사에 실패했습니다");
+          });
+      }
+
+      // 엔터키로 전송 대응
+      document
+        .getElementById("inputText")
+        .addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && e.ctrlKey) {
+            translateText();
+          }
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+# Marp CLI 설정 파일
+allowLocalFiles: true
+html: true
+pdf: true
+theme: 
+  - https://cunhapaulo.github.io/style/freud.css
+  - ./ObsidianVault/Templates/custom-theme.css
+options:
+  markdown:
+    breaks: false
+    html: true
+  pdf:
+    format: A4
+    margin: 0mm
+    printBackground: true
+engine:
+  name: '@marp-team/marp-core'
+  
+# 출력 설정
+output: ./output
+
+# 워치 모드 설정
+watch: false
+
+---
+최종 업데이트: 2025-08-02 20:40:00 KST

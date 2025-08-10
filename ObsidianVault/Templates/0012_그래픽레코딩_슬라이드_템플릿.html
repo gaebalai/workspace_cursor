@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Template ID: 0012 - 그래픽 레코딩 슬라이드</title>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&family=Yomogi&family=Zen+Kurenaido&display=swap");
+    </style>
+
+    <style>
+      /* CSS 변수 정의 */
+      :root {
+        --ui-color-1: #1b6c8c;
+        --ui-color-2: #bf8136;
+        --ui-color-3: #f2e8e4;
+        --ui-color-4: #260101;
+        --ui-color-5: #bf5656;
+        --bg-color: #fff8f5;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "M PLUS Rounded 1c", sans-serif;
+        background-color: var(--bg-color);
+        overflow: hidden;
+      }
+
+      /* 슬라이드 컨테이너 */
+      .slide-container {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* 각 슬라이드 */
+      .slide {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
+        padding: 40px;
+      }
+
+      .slide.active {
+        opacity: 1;
+      }
+
+      /* 슬라이드 타이포그래피 */
+      .slide-title {
+        font-size: 60px;
+        font-weight: 900;
+        color: var(--ui-color-1);
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      .slide-subtitle {
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--ui-color-4);
+        text-align: center;
+        margin: 15px 0;
+      }
+
+      .main-message {
+        font-size: 48px;
+        font-weight: 700;
+        color: var(--ui-color-1);
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      .content-text {
+        font-size: 24px;
+        line-height: 1.8;
+        color: var(--ui-color-4);
+      }
+
+      .handwritten {
+        font-family: "Yomogi", cursive;
+        font-size: 22px;
+        color: var(--ui-color-2);
+      }
+
+      /* 제목 슬라이드 */
+      .title-slide {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .animated-icon {
+        animation: bounce 2s infinite;
+        color: var(--ui-color-1);
+        margin-bottom: 30px;
+      }
+
+      /* 아이콘 중심형 레이아웃 */
+      .icon-centered {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .main-icon {
+        color: var(--ui-color-1);
+        margin: 40px 0;
+      }
+
+      /* 연설 거품 */
+      .bubble {
+        position: absolute;
+        background: white;
+        border-radius: 20px;
+        padding: 20px 30px;
+        box-shadow: var(--shadow);
+        border: 3px solid var(--ui-color-2);
+        max-width: 250px;
+      }
+
+      .bubble::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 0;
+        border: 15px solid transparent;
+      }
+
+      .bubble.top-left {
+        top: 20%;
+        left: 15%;
+      }
+
+      .bubble.top-right {
+        top: 20%;
+        right: 15%;
+      }
+
+      .bubble.bottom-left {
+        bottom: 20%;
+        left: 15%;
+      }
+
+      .bubble.bottom-right {
+        bottom: 20%;
+        right: 15%;
+      }
+
+      /* 분할 레이아웃 */
+      .split-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        width: 100%;
+        max-width: 1200px;
+      }
+
+      .left-section,
+      .right-section {
+        padding: 40px;
+      }
+
+      /* 플로우 프로세스 타입 */
+      .flow-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        max-width: 1200px;
+      }
+
+      .flow-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .flow-arrow {
+        font-size: 48px;
+        color: var(--ui-color-2);
+        animation: pulse 2s infinite;
+      }
+
+      /* 요약 슬라이드 */
+      .summary-list {
+        list-style: none;
+        padding: 0;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .summary-item {
+        display: flex;
+        align-items: center;
+        margin: 20px 0;
+        padding: 20px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s;
+      }
+
+      .summary-item:hover {
+        transform: translateX(10px);
+      }
+
+      .summary-icon {
+        margin-right: 20px;
+        color: var(--ui-color-1);
+      }
+
+      /* 네비게이션 */
+      .navigation {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 20px;
+        z-index: 1000;
+      }
+
+      .nav-btn {
+        padding: 10px 20px;
+        background: var(--ui-color-1);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 18px;
+        transition: all 0.3s;
+      }
+
+      .nav-btn:hover {
+        background: var(--ui-color-2);
+        transform: scale(1.1);
+      }
+
+      /* 슬라이드 번호 */
+      .slide-number {
+        position: fixed;
+        top: 30px;
+        right: 30px;
+        font-size: 24px;
+        color: var(--ui-color-1);
+        font-weight: bold;
+      }
+
+      /* 진행률바 */
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: rgba(0, 0, 0, 0.1);
+        z-index: 1001;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--ui-color-1);
+        transition: width 0.5s ease;
+      }
+
+      /* 애니메이션 */
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-30px);
+        }
+        60% {
+          transform: translateY(-15px);
+        }
+      }
+
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(-100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      /* 반응형 대응 */
+      @media (max-width: 768px) {
+        .slide-title {
+          font-size: 36px;
+        }
+        .main-message {
+          font-size: 28px;
+        }
+        .content-text {
+          font-size: 18px;
+        }
+        .fa-10x {
+          font-size: 6em !important;
+        }
+        .fa-8x {
+          font-size: 5em !important;
+        }
+
+        .split-layout {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+
+        .flow-container {
+          flex-direction: column;
+        }
+
+        .bubble {
+          position: static;
+          margin: 20px auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 진행률바 -->
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="slide-container">
+      <!-- 슬라이드 1: 제목 -->
+      <div class="slide active" id="slide1">
+        <div class="title-slide">
+          <i class="fa-solid fa-rocket fa-10x animated-icon"></i>
+          <h1 class="slide-title">프레젠테이션 제목</h1>
+          <p class="slide-subtitle">자막 잡기 복사</p>
+          <div class="handwritten">
+            <i class="fa-solid fa-calendar"></i> 2025년5월
+          </div>
+        </div>
+      </div>
+
+      <!-- 슬라이드 2: 아이콘 중심형 -->
+      <div class="slide" id="slide2">
+        <div class="icon-centered">
+          <h2 class="main-message">메인 메시지</h2>
+          <i class="fa-solid fa-lightbulb fa-8x main-icon"></i>
+
+          <div class="bubble top-left">
+            <p class="content-text">포인트1</p>
+          </div>
+          <div class="bubble top-right">
+            <p class="content-text">포인트2</p>
+          </div>
+          <div class="bubble bottom-left">
+            <p class="content-text">포인트3</p>
+          </div>
+          <div class="bubble bottom-right">
+            <p class="content-text">포인트4</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 슬라이드 3: 분할 레이아웃 -->
+      <div class="slide" id="slide3">
+        <div class="split-layout">
+          <div class="left-section">
+            <i
+              class="fa-solid fa-chart-line fa-7x"
+              style="color: var(--ui-color-1)"
+            ></i>
+            <h2 class="main-message">실적 및 결과</h2>
+          </div>
+          <div class="right-section">
+            <ul class="content-text">
+              <li>
+                <i
+                  class="fa-solid fa-check"
+                  style="color: var(--ui-color-2)"
+                ></i>
+                결과1의 설명
+              </li>
+              <li>
+                <i
+                  class="fa-solid fa-check"
+                  style="color: var(--ui-color-2)"
+                ></i>
+                결과2의 설명
+              </li>
+              <li>
+                <i
+                  class="fa-solid fa-check"
+                  style="color: var(--ui-color-2)"
+                ></i>
+                결과3의 설명
+              </li>
+              <li>
+                <i
+                  class="fa-solid fa-check"
+                  style="color: var(--ui-color-2)"
+                ></i>
+                결과4의 설명
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 슬라이드 4: 플로우 프로세스 -->
+      <div class="slide" id="slide4">
+        <div>
+          <h2 class="main-message">구현 프로세스</h2>
+          <div class="flow-container">
+            <div class="flow-item">
+              <i
+                class="fa-solid fa-pencil fa-4x"
+                style="color: var(--ui-color-1)"
+              ></i>
+              <p class="content-text">기획</p>
+            </div>
+            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+            <div class="flow-item">
+              <i
+                class="fa-solid fa-code fa-4x"
+                style="color: var(--ui-color-1)"
+              ></i>
+              <p class="content-text">개발</p>
+            </div>
+            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+            <div class="flow-item">
+              <i
+                class="fa-solid fa-vial fa-4x"
+                style="color: var(--ui-color-1)"
+              ></i>
+              <p class="content-text">테스트</p>
+            </div>
+            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+            <div class="flow-item">
+              <i
+                class="fa-solid fa-rocket fa-4x"
+                style="color: var(--ui-color-1)"
+              ></i>
+              <p class="content-text">릴리스</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 슬라이드 5: 요약 -->
+      <div class="slide" id="slide5">
+        <div>
+          <h2 class="main-message">요약 & Next Action</h2>
+          <ul class="summary-list">
+            <li class="summary-item">
+              <i class="fa-solid fa-star fa-3x summary-icon"></i>
+              <span class="content-text">중요 포인트1의 설명</span>
+            </li>
+            <li class="summary-item">
+              <i class="fa-solid fa-flag fa-3x summary-icon"></i>
+              <span class="content-text">중요 포인트2의 설명</span>
+            </li>
+            <li class="summary-item">
+              <i class="fa-solid fa-bullseye fa-3x summary-icon"></i>
+              <span class="content-text">중요 포인트3의 설명</span>
+            </li>
+          </ul>
+          <div
+            class="handwritten"
+            style="text-align: center; margin-top: 40px; font-size: 28px"
+          >
+            감사합니다!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 네비게이션 -->
+    <div class="navigation">
+      <button class="nav-btn" onclick="previousSlide()">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button class="nav-btn" onclick="nextSlide()">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- 슬라이드 번호 -->
+    <div class="slide-number">
+      <span id="current-slide">1</span> / <span id="total-slides">5</span>
+    </div>
+
+    <script>
+      let currentSlide = 1;
+      const totalSlides = document.querySelectorAll(".slide").length;
+
+      // 초기 설정
+      document.getElementById("total-slides").textContent = totalSlides;
+      updateProgress();
+
+      function showSlide(n) {
+        const slides = document.querySelectorAll(".slide");
+        if (n > totalSlides) currentSlide = 1;
+        if (n < 1) currentSlide = totalSlides;
+
+        slides.forEach((slide) => slide.classList.remove("active"));
+        slides[currentSlide - 1].classList.add("active");
+
+        document.getElementById("current-slide").textContent = currentSlide;
+        updateProgress();
+      }
+
+      function nextSlide() {
+        showSlide((currentSlide += 1));
+      }
+
+      function previousSlide() {
+        showSlide((currentSlide -= 1));
+      }
+
+      function updateProgress() {
+        const progressFill = document.getElementById("progress-fill");
+        const progress = (currentSlide / totalSlides) * 100;
+        progressFill.style.width = progress + "%";
+      }
+
+      // 키보드 작업
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " ") {
+          e.preventDefault();
+          nextSlide();
+        }
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          previousSlide();
+        }
+        if (e.key === "Home") {
+          e.preventDefault();
+          currentSlide = 1;
+          showSlide(currentSlide);
+        }
+        if (e.key === "End") {
+          e.preventDefault();
+          currentSlide = totalSlides;
+          showSlide(currentSlide);
+        }
+      });
+
+      // 터치 작업(모바일 대응)
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      document.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      });
+
+      document.addEventListener("touchend", (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      });
+
+      function handleSwipe() {
+        if (touchEndX < touchStartX - 50) nextSlide();
+        if (touchEndX > touchStartX + 50) previousSlide();
+      }
+    </script>
+  </body>
+</html>

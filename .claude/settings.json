@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/gaebalai/Working/workspace_cursor/.claude/hooks/bash-safety-check.py",
+            "block_on_exit_codes": [2]
+          }
+        ]
+      }
+    ]
+  }
+}

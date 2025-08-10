@@ -1,0 +1,91 @@
+<mxfile host="65bd71144e">
+    <diagram name="기술 스택 비교" id="tech-stack-comparison">
+        <mxGraphModel dx="1306" dy="827" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="webinar 세미나용 기술 스택 비교표" style="text;fontSize=24;fontStyle=1;fillColor=#e1f5fe;strokeColor=#01579b;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="40" width="600" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="static-html-header" value="(1) 정적 HTML" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#01579b;fontSize=16;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="120" width="200" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="static-html-subtitle" value="특정 기능에 특화된 웹 도구" style="text;fontSize=12;fillColor=#f0f8ff;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="160" width="200" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="ai-app-header" value="(2) AI나 API만을 사용하는 어플리케이션" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#4a148c;fontSize=16;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="360" y="120" width="200" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="ai-app-subtitle" value="웹 화면에 집착이 없는 기능 중시" style="text;fontSize=12;fillColor=#faf2ff;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="360" y="160" width="200" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="auth-db-header" value="(3) 로그인/인증/DB가 필요한 앱" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e8;strokeColor=#2e7d32;fontSize=16;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="120" width="200" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="auth-db-subtitle" value="본격적인 웹 애플리케이션" style="text;fontSize=12;fillColor=#f1f8e9;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="160" width="200" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="tech-stack-label" value="추천 기술 스택" style="text;fontSize=14;fontStyle=1;fillColor=#fff3e0;strokeColor=#f57c00;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="200" width="120" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="static-tech" value="• Vanilla JS + Vite&lt;br&gt;• localStorage / IndexedDB&lt;br&gt;• Netlify / Vercel&lt;br&gt;• Tailwind CSS&lt;br&gt;•&amp;nbsp;&amp;nbsp;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#01579b;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="200" width="200" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="ai-tech" value="• Streamlit (Python)&#10;• FastAPI (Python)&#10;• PostgreSQL + pgvector&#10;• Render / Railway&#10;• Streamlit Auth" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#4a148c;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="360" y="200" width="200" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="auth-db-tech" value="• Next.js + TypeScript&#10;• Next.js API Routes&#10;• PostgreSQL (Supabase)&#10;• Vercel&#10;• Supabase Auth + Stripe" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e8;strokeColor=#2e7d32;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="200" width="200" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="evaluation-label" value="특징 평가" style="text;fontSize=14;fontStyle=1;fillColor=#fff3e0;strokeColor=#f57c00;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="320" width="120" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="static-eval" value="&lt;div&gt;학습 비용: 낮음&lt;/div&gt;&lt;div&gt;개발 속도: 높음&lt;/div&gt;&lt;div&gt;확장성: 중간&lt;/div&gt;&lt;div&gt;운영 비용: 낮음&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#01579b;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="320" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="ai-eval" value="&lt;div&gt;학습 비용: 낮음&lt;/div&gt;&lt;div&gt;개발 속도: 높음&lt;/div&gt;&lt;div&gt;확장성: 중간&lt;/div&gt;&lt;div&gt;운영 비용: 중간&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#4a148c;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="360" y="320" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="auth-db-eval" value="&lt;div&gt;학습 비용: 높음&lt;/div&gt;&lt;div&gt;개발 속도: 중간&lt;/div&gt;&lt;div&gt;확장성: 높음&lt;/div&gt;&lt;div&gt;운영 비용: 중간&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e8;strokeColor=#2e7d32;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="320" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="examples-label" value="적용 예" style="text;fontSize=14;fontStyle=1;fillColor=#fff3e0;strokeColor=#f57c00;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="420" width="120" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="static-examples" value="&lt;div&gt;• 이미지 변환 도구&lt;/div&gt;&lt;div&gt;• 계산기&lt;/div&gt;&lt;div&gt;• 발전기&lt;/div&gt;&lt;div&gt;• API 검증 도구&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#01579b;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="420" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="ai-examples" value="&lt;div&gt;• 채팅봇&lt;/div&gt;&lt;div&gt;• 이미지 생성 도구&lt;/div&gt;&lt;div&gt;• 문장 교정 도구&lt;/div&gt;&lt;div&gt;• 데이터 분석 대시보드&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#4a148c;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="360" y="420" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="auth-db-examples" value="&lt;div&gt;• 사용자 관리 시스템&lt;/div&gt;&lt;div&gt;• 작업 관리 앱&lt;/div&gt;&lt;div&gt;• 블로그 · CMS&lt;/div&gt;&lt;div&gt;• SaaS 애플리케이션&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e8;strokeColor=#2e7d32;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="420" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="criteria-label" value="선택기준" style="text;fontSize=14;fontStyle=1;fillColor=#fff3e0;strokeColor=#f57c00;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="520" width="120" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="static-criteria" value="&lt;div&gt;✓ 간단한 도구&lt;/div&gt;&lt;div&gt;✓ 로컬 스토리지로 충분&lt;/div&gt;&lt;div&gt;✓ 인증 필요 없음&lt;/div&gt;&lt;div&gt;✓ UI/UX 간단하고 충분&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#01579b;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="520" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="ai-criteria" value="&lt;div&gt;✓ AI와 API 기능이 중심&lt;/div&gt;&lt;div&gt;✓ 기계 학습 및 API 연계 데이터&lt;/div&gt;&lt;div&gt;✓ 간단한 인증만&lt;/div&gt;&lt;div&gt;✓ 기능 중시, UI/UX 구애받지 않음&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#4a148c;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="360" y="520" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="auth-db-criteria" value="&lt;div&gt;✓ 로그인, 인증, DB 기능&lt;/div&gt;&lt;div&gt;✓ 사용자 및 비즈니스 데이터&lt;/div&gt;&lt;div&gt;✓ 본격적인 사용자 관리&lt;/div&gt;&lt;div&gt;✓ 본격적인 UI/UX 필요&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e8;strokeColor=#2e7d32;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="520" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="beginner-icon" value="🔰 초보자 추천" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4caf50;strokeColor=#388e3c;fontColor=#ffffff;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="620" width="200" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="intermediate-icon" value="⚡ 중급자용" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ff9800;strokeColor=#f57c00;fontColor=#ffffff;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="360" y="620" width="200" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="advanced-icon" value="🚀 상급자용" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f44336;strokeColor=#d32f2f;fontColor=#ffffff;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="620" width="200" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="footer" value="최종 업데이트: 2025-08-02 15:21:26 KST | webinar의 LiveCoding 세미나에 대한 통합 규칙" style="text;fontSize=10;fillColor=#f5f5f5;strokeColor=#cccccc;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="680" width="600" height="20" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

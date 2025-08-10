@@ -1,0 +1,67 @@
+{
+  "mcpServers": {
+    "mcp-time": {
+      "command": "bash",
+      "args": ["scripts/start-mcp-time.sh"],
+      "env": {},
+      "description": "한국 시간 타임스탬프를 제공하는 MCP 서버（Docker/Python자동선택）",
+      "autoStart": true
+    },
+    "mcp-time-python": {
+      "command": "bash",
+      "args": ["scripts/start-mcp-time-python.sh"],
+      "env": {},
+      "description": "한국 시간 타임스탬프를 제공하는 MCP 서버（Python 직접실행）",
+      "autoStart": false
+    },
+    "cursor-notebook": {
+      "command": "npx",
+      "args": ["cursor-notebook-mcp"],
+      "env": {},
+      "description": "Jupyter Notebook 실행과 데이터 분석을 지원하는 MCP 서버",
+      "autoStart": false
+    },
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${input:github_token}"
+      },
+      "description": "GitHub 공식 MCP 서버（리포지토리, 이슈, PR 관리）",
+      "autoStart": false
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"],
+      "env": {},
+      "description": "Playwright에 의한 브라우저 자동화와 Web 스크레이핑을 지원하는 MCP 서버",
+      "autoStart": false
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "${workspaceFolder}"
+      ],
+      "env": {},
+      "description": "파일 시스템 작업(읽기/쓰기, 디렉토리 관리, 검색)을 지원하는 MCP 서버",
+      "autoStart": false
+    }
+  },
+  "inputs": [
+    {
+      "id": "github_token",
+      "type": "promptString",
+      "description": "GitHub Personal Access Token",
+      "password": true
+    }
+  ]
+}

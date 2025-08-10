@@ -1,0 +1,102 @@
+{
+  "indexDocs": [
+    {
+      "path": "README.md",
+      "description": "프로젝트의 개요와 설정 방법"
+    },
+    {
+      "path": "directorystructure.md",
+      "description": "프로젝트의 디렉토리 구조 설명"
+    },
+    {
+      "path": "안전가이드라인.md",
+      "description": "초보자를 위한 안전한 작업 가이드"
+    },
+    {
+      "path": "MAGIC_SETUP.md",
+      "description": "마법의 설정 기능 설명"
+    },
+    {
+      "path": "docs/setup/MCP_TIME_SETUP_GUIDE.md",
+      "description": "MCP 타임 서버의 상세 설정 가이드"
+    },
+    {
+      "path": "docs/setup/MCP_SERVERS_SETUP.md",
+      "description": "MCP 서버 그룹의 설정 가이드"
+    },
+    {
+      "path": "docs/CLEANUP_SUMMARY.md",
+      "description": "프로젝트 정리 요약"
+    },
+    {
+      "path": "ObsidianVault/Templates/README_템플릿목록.md",
+      "description": "사용 가능한 템플릿 목록"
+    },
+    {
+      "path": "CursorCourse/README.md",
+      "description": "Cursor 학습 코스 설명"
+    },
+    {
+      "path": ".cursor/mcp.json",
+      "description": "MCP 서버의 설정 파일"
+    },
+    {
+      "path": ".cursor/settings.json",
+      "description": "Cursor IDE 설정 파일"
+    }
+  ],
+  "indexFiles": [
+    {
+      "pattern": "scripts/*.sh",
+      "description": "설정 스크립트 그룹"
+    },
+    {
+      "pattern": "setup-web/*.js",
+      "description": "Web 설정 도구"
+    },
+    {
+      "pattern": "ObsidianVault/Templates/*.md",
+      "description": "문서 템플릿 모음"
+    },
+    {
+      "pattern": "CursorCourse/**/*.md",
+      "description": "학습 콘텐츠"
+    },
+    {
+      "pattern": "samples/**/*",
+      "description": "샘플 파일 그룹"
+    },
+    {
+      "pattern": "mcp-time/**/*.py",
+      "description": "MCP 타임 서버의 Python 코드"
+    }
+  ],
+  "excludePatterns": [
+    "node_modules/**",
+    ".git/**",
+    "*.log",
+    ".DS_Store",
+    "__pycache__/**",
+    "*.pyc",
+    ".env*",
+    "dist/**",
+    "build/**"
+  ],
+  "projectContext": {
+    "type": "learning_project",
+    "framework": "cursor_ide_education",
+    "language": "korean",
+    "targetAudience": "cursor_beginners",
+    "safetyLevel": "high",
+    "features": [
+      "mcp_servers",
+      "automated_setup",
+      "web_interface",
+      "document_templates",
+      "learning_course",
+      "safety_guidelines"
+    ]
+  },
+  "codebaseDescription": "Cursor 초보자를 위한 포괄적인 학습 환경. MCP 서버, 자동 설정, Web 인터페이스, 문서 템플릿, 학습 코스를 포함한 완전한 개발 환경 구축 프로젝트.",
+  "lastUpdated": "2025-07-29T13:35:00+09:00"
+} 
