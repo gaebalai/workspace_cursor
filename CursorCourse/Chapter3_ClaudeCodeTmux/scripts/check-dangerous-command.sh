@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ===========================================
-# Claude Code 危険コマンドチェックスクリプト
+# Claude Code 위험 명령 검사 스크립트
 # ===========================================
 
 set -e
@@ -10,12 +10,12 @@ COMMAND="$1"
 LOG_FILE="$HOME/.claude_safety.log"
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 
-# ログ関数
+# 로그 함수
 log_event() {
     echo "[$TIMESTAMP] $1" >> "$LOG_FILE"
 }
 
-# アラート表示関数
+# 경고 표시 기능
 show_alert() {
     local cmd="$1"
     local reason="$2"
@@ -23,18 +23,18 @@ show_alert() {
     cat << EOF
 
 🚨 ========================================
-   CLAUDE CODE 安全アラート
+   CLAUDE CODE 안전 경고
 🚨 ========================================
 
-⚠️  危険なコマンドが検出されました
+⚠️  위험한 명령이 감지되었습니다.
 
-💀 検出コマンド: $cmd
-🔍 危険理由: $reason
+💀 탐지 명령: $cmd
+🔍 위험 이유: $reason
 
 EOF
 }
 
-# gomi利用可能チェック
+# gomi 사용 가능 체크
 check_gomi() {
     if command -v gomi >/dev/null 2>&1; then
         return 0
@@ -43,22 +43,22 @@ check_gomi() {
     fi
 }
 
-# 安全な代替コマンド提案
+# 안전한 대체 명령 제안
 suggest_safe_alternative() {
     local cmd="$1"
     
-    # rm -rf の場合
+    # rm -rf의 경우
     if [[ "$cmd" =~ rm.*-.*r.*f|rm.*-.*f.*r ]]; then
         if check_gomi; then
             local safe_cmd=$(echo "$cmd" | sed 's/rm -rf/gomi/g' | sed 's/rm -fr/gomi/g')
-            echo "✅ 推奨する安全なコマンド:"
+            echo "✅ 권장되는 안전 명령:"
             echo "🛡️  $safe_cmd"
             echo ""
-            echo "💡 gomi は削除したファイルを復元可能です"
+            echo "💡 gomi는 삭제 된 파일을 복원 할 수 있습니다"
             return 0
         else
-            echo "❌ gomi がインストールされていません"
-            echo "📥 インストール: brew install gomi"
+            echo "❌ gomi가 설치되지 않았습니다"
+            echo "📥 설치: brew install gomi"
             return 1
         fi
     fi
@@ -66,119 +66,119 @@ suggest_safe_alternative() {
     return 1
 }
 
-# ユーザー確認
+# 사용자 확인
 ask_user_confirmation() {
     local cmd="$1"
     local safe_cmd="$2"
     
     echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-    echo "🤔 どちらを実行しますか？"
+    echo "🤔 어느 명령을 실행할까요?"
     echo ""
-    echo "1) 🛡️  安全なコマンド: $safe_cmd"
-    echo "2) ⚠️  元のコマンド: $cmd"
-    echo "3) ❌ キャンセル"
+    echo "1) 🛡️  안전한 명령: $safe_cmd"
+    echo "2) ⚠️  원본 명령: $cmd"
+    echo "3) ❌ 취소"
     echo ""
-    read -p "選択してください (1/2/3): " choice
+    read -p "선택하세요 (1/2/3): " choice
     
     case $choice in
         1)
-            echo "✅ 安全なコマンドを実行します"
+            echo "✅ 안전한 명령을 실행합니다"
             log_event "SAFE_EXECUTION: $safe_cmd (原本: $cmd)"
             eval "$safe_cmd"
             exit 0
             ;;
         2)
-            echo "⚠️  ユーザー確認済みで元のコマンドを実行します"
-            read -p "📝 実行理由を入力してください: " reason
+            echo "⚠️  사용자 확인 완료로 원본 명령을 실행합니다"
+            read -p "📝 실행 이유를 입력하세요: " reason
             log_event "DANGEROUS_CONFIRMED: $cmd (理由: $reason)"
             eval "$cmd"
             exit 0
             ;;
         3|*)
-            echo "❌ コマンド実行をキャンセルしました"
+            echo "❌ 명령 실행을 취소합니다"
             log_event "CANCELLED: $cmd"
             exit 1
             ;;
     esac
 }
 
-# メイン処理
+# 메인 처리
 main() {
     if [[ -z "$COMMAND" ]]; then
-        echo "使用方法: $0 <command>"
+        echo "사용 방법: $0 <command>"
         exit 1
     fi
     
     log_event "COMMAND_CHECK: $COMMAND"
     
-    # 危険パターンチェック
+    # 위험 패턴 검사
     
-    # 1. rm -rf パターン
+    # 1. rm -rf 패턴
     if [[ "$COMMAND" =~ rm.*-.*r.*f|rm.*-.*f.*r ]]; then
-        show_alert "$COMMAND" "完全削除コマンド（復元不可能）"
+        show_alert "$COMMAND" "완전 삭제 명령(복원 불가능)"
         
         if suggest_safe_alternative "$COMMAND"; then
             safe_cmd=$(echo "$COMMAND" | sed 's/rm -rf/gomi/g' | sed 's/rm -fr/gomi/g')
             ask_user_confirmation "$COMMAND" "$safe_cmd"
         else
-            echo "⛔ 危険なコマンドの実行をブロックします"
-            log_event "BLOCKED: $COMMAND (gomi未インストール)"
+            echo "⛔ 위험한 명령 실행을 차단합니다"
+            log_event "BLOCKED: $COMMAND (gomi 설치 안됨)"
             exit 1
         fi
     fi
     
-    # 2. sudo rm パターン
+    # 2. sudo rm 패턴
     if [[ "$COMMAND" =~ sudo.*rm ]]; then
-        show_alert "$COMMAND" "システムレベルの削除（高権限）"
+        show_alert "$COMMAND" "시스템 수준 삭제(높은 권한)"
         
-        echo "🚫 sudo rm コマンドは実行をブロックします"
-        echo "💡 システムファイルの削除は手動で慎重に行ってください"
+        echo "🚫 sudo rm 명령은 실행을 차단합니다"
+        echo "💡 시스템 파일 삭제는 수동으로 신중하게 진행해주세요"
         log_event "BLOCKED: $COMMAND (sudo rm)"
         exit 1
     fi
     
-    # 3. chmod 777 パターン
+    # 3. chmod 777 패턴
     if [[ "$COMMAND" =~ chmod.*777 ]]; then
-        show_alert "$COMMAND" "セキュリティリスク（全権限付与）"
+        show_alert "$COMMAND" "보안 위험(모든 권한 부여)"
         
-        echo "🔒 chmod 777 は重大なセキュリティリスクです"
-        read -p "🤔 本当に実行しますか？ (yes/No): " confirm
+        echo "🔒 chmod 777 는 중요한 보안 위험입니다"
+        read -p "🤔 정말 실행하시겠습니까? (yes/No): " confirm
         
         if [[ "$confirm" == "yes" ]]; then
-            echo "⚠️  ユーザー確認済みで実行します"
+            echo "⚠️  사용자 확인 완료로 실행합니다"
             log_event "DANGEROUS_CONFIRMED: $COMMAND (chmod 777)"
             eval "$COMMAND"
         else
-            echo "✅ 安全のため実行をキャンセルしました"
+            echo "✅ 안전을 위해 실행을 취소합니다"
             log_event "CANCELLED: $COMMAND (chmod 777)"
             exit 1
         fi
     fi
     
-    # 4. curl | bash パターン
+    # 4. curl | bash 패턴
     if [[ "$COMMAND" =~ curl.*\|.*bash|wget.*\|.*bash ]]; then
-        show_alert "$COMMAND" "未検証スクリプトの実行"
+        show_alert "$COMMAND" "미검증 스크립트 실행"
         
-        echo "🔍 スクリプトの内容を事前に確認することを強く推奨します"
-        read -p "🤔 スクリプトを確認しましたか？ (yes/No): " confirmed
+        echo "🔍 스크립트 내용을 사전에 확인하는 것을 강력히 권장합니다"
+        read -p "🤔 스크립트를 확인했습니까? (yes/No): " confirmed
         
         if [[ "$confirmed" == "yes" ]]; then
-            echo "✅ 確認済みとして実行します"
+            echo "✅ 확인 완료로 실행합니다"
             log_event "PIPE_CONFIRMED: $COMMAND"
             eval "$COMMAND"
         else
-            echo "📋 まずスクリプトの内容を確認してください："
+            echo "📋 먼저 스크립트 내용을 확인해주세요:"
             local url=$(echo "$COMMAND" | grep -oE 'https?://[^ ]+')
             echo "🔗 $url"
-            log_event "CANCELLED: $COMMAND (未確認スクリプト)"
+            log_event "CANCELLED: $COMMAND (미확인 스크립트)"
             exit 1
         fi
     fi
     
-    # 安全なコマンドは通常実行
+    # 안전한 명령은 일반적으로 실행
     log_event "SAFE_EXECUTION: $COMMAND"
     eval "$COMMAND"
 }
 
-# スクリプト実行
+# 스크립트 실행
 main "$@" 

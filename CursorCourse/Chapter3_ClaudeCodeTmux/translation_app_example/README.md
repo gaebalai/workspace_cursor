@@ -1,33 +1,33 @@
-# 翻訳アプリ実例 - 3 段階翻訳アプリケーション
+# 번역 앱 실례 - 3단계 번역 앱
 
-## 🎯 プロジェクト概要
+## 🎯 프로젝트 개요
 
-この実例では、**AI 協調開発ワークフロー**を使って、日本語テキストを「フォーマル・カジュアル・普通」の 3 つのトーンで英語翻訳する Web アプリケーションを構築します。
+이 예제에서는 **AI 협력 개발 워크플로**를 사용하여 일본어 텍스트를 "공식, 캐주얼, 보통"의 세 가지 톤으로 영어 번역하는 웹 응용 프로그램을 구축합니다.
 
-### 技術スタック
+### 기술 스택
 
 - **Frontend**: Next.js 15 + TypeScript + shadcn/ui + Tailwind CSS
 - **AI**: OpenAI GPT-4 / Anthropic Claude
 - **Tools**: Cursor + Tmux + Claude Code
 
-### 完成アプリケーションの特徴
+### 완성된 애플리케이션의 특징
 
-- ✅ 3 段階翻訳（フォーマル・カジュアル・普通）
-- ✅ LLM プロバイダー選択（OpenAI/Claude）
-- ✅ Demo 機能（API キー不要で動作確認）
-- ✅ エラーハンドリング・フォールバック機能
-- ✅ 美しい UI（shadcn/ui 使用）
-- ✅ コピー機能・UX 配慮
+- ✅ 3단계 번역(포멀·캐주얼·보통)
+- ✅ LLM 공급자 선택(OpenAI/Claude)
+- ✅ Demo 기능(API 키가 필요 없어 동작 확인)
+- ✅ 에러 핸들링 폴백 기능
+- ✅ 아름다운 UI(shadcn/ui 사용)
+- ✅ 복사 기능 · UX 배려
 
-## 📁 ファイル構成
+## 📁 파일 구성
 
 ```
 translation_app_example/
-├── README.md                           # このファイル
-├── requirements_definition.md          # 要件定義書
-├── implementation_prompt.md            # Claude Code実装プロンプト
-├── workflow_steps.md                   # ワークフロー実践手順
-├── source_code/                        # 完成ソースコード
+├── README.md                           # 이 파일
+├── requirements_definition.md          # 요구 사항 정의
+├── implementation_prompt.md            # Claude Code 구현 프롬프트
+├── workflow_steps.md                   # 워크플로우 실습 절차
+├── source_code/                        # 완성 소스 코드
 │   ├── src/
 │   │   ├── app/
 │   │   │   ├── page.tsx
@@ -40,7 +40,7 @@ translation_app_example/
 │   ├── package.json
 │   ├── components.json
 │   └── demo-test.html
-└── lessons/                            # 段階別学習ガイド
+└── lessons/                            # 단계별 학습 가이드
     ├── lesson1_requirements.md
     ├── lesson2_tmux_setup.md
     ├── lesson3_claude_implementation.md
@@ -48,117 +48,117 @@ translation_app_example/
     └── lesson5_hitl_qa.md
 ```
 
-## 🚀 学習の進め方
+## 🚀 학습 진행 방법
 
-### Step 1: 要件定義の理解
+### Step 1: 요구 사항 정의 이해
 
-[requirements_definition.md](requirements_definition.md) を読んで、プロジェクトの全体像を把握します。
+[requirements_definition.md](requirements_definition.md)를 읽고 프로젝트의 전체 이미지를 파악합니다.
 
-### Step 2: ワークフロー実践
+### Step 2: 워크플로우 연습
 
-[workflow_steps.md](workflow_steps.md) に従って、実際の AI 協調開発プロセスを体験します。
+[workflow_steps.md](workflow_steps.md)에 따라 실제 AI 협력 개발 프로세스를 경험합니다.
 
-### Step 3: 段階別学習
+### Step 3: 단계별 학습
 
-`lessons/` ディレクトリの各レッスンを順番に進めます。
+`lessons/` 디렉토리의 각 레슨을 차례로 진행합니다.
 
-### Step 4: 実装体験
+### Step 4: 구현 경험
 
-[implementation_prompt.md](implementation_prompt.md) を使って、Claude Code で実装を体験します。
+[implementation_prompt.md](implementation_prompt.md)를 사용하여 Claude Code에서 구현을 경험합니다.
 
-### Step 5: ソースコード分析
+### Step 5: 소스 코드 분석
 
-`source_code/` の完成版コードを分析し、理解を深めます。
+`source_code/` 의 완성판 코드를 분석해, 이해를 깊게 합니다.
 
-## 📊 学習効果の実証
+## 📊 학습 효과 증명
 
-この実例を通して、以下の効果を実感できます：
+이 예제를 통해 다음과 같은 효과를 느낄 수 있습니다.
 
-### 開発効率の向上
+### 개발 효율 향상
 
 ```
-従来手法:
-- 要件定義: 2-4時間
-- 実装: 8-12時間
-- レビュー・修正: 2-4時間
-- 合計: 12-20時間
+기존 기술:
+- 요구 사항 정의: 2-4 시간
+- 구현: 8-12 시간
+- 리뷰·수정: 2-4시간
+- 합계: 12-20 시간
 
-AI協調開発:
-- 要件定義: 30分（Cursor活用）
-- 実装: 2-3時間（Claude Code活用）
-- レビュー・修正: 1時間（AI協調レビュー）
-- 合計: 3.5-4.5時間
+AI 협력 개발:
+- 요구사항 정의: 30분(Cursor 활용)
+- 구현: 2-3시간(Claude Code 활용)
+- 리뷰·수정: 1시간(AI협조 리뷰)
+- 합계: 3.5-4.5 시간
 
-効率化率: 75-80%短縮
+효율성: 75-80% 단축
 ```
 
-### 品質の向上
+### 품질 향상
 
-- **TypeScript 型安全性**: 厳密な型定義
-- **エラーハンドリング**: 包括的な例外処理
-- **ユーザビリティ**: Demo 機能・コピー機能
-- **保守性**: 明確なアーキテクチャ
+- **TypeScript 형식 안전성**: 엄격한 형식 정의
+- **오류 처리**: 포괄적인 예외 처리
+- **사용성**: Demo 기능/복사 기능
+- **보수성**: 명확한 아키텍처
 
-### スキルの習得
+### 스킬 습득
 
-- **AI 協調開発プロセス**: 現代的な開発手法
-- **複数 AI ツール連携**: Cursor ⟷ Claude Code
-- **セッション管理**: Tmux による効率化
-- **品質保証**: HITL（Human-in-the-Loop）
+- **AI 협력 개발 프로세스**: 현대적인 개발 기법
+- **복수 AI 도구 연계**: Cursor ⟷ Claude Code
+- **세션 관리**: Tmux를 통한 효율성
+- **품질 보증**: HITL(Human-in-the-Loop)
 
-## 💡 実践のポイント
+## 💡 연습의 포인트
 
-### 成功要因
+### 성공 요인
 
-1. **明確な要件定義**: Cursor との対話的詳細化
-2. **段階的実装**: Claude Code の特性を活用
-3. **継続的レビュー**: AI 協調による品質向上
-4. **HITL 確認**: 人間中心の最終品質保証
+1. **명확한 요구사항 정의**: Cursor와의 대화적 상세화
+2. **단계적 구현**: Claude Code의 특성 활용
+3. **계속적인 검토**: AI 협력을 통한 품질 향상
+4. **HITL 확인**: 인간 중심의 최종 품질 보증
 
-### 注意事項
+### 주의사항
 
-- API キーの適切な管理（デプロイ時）
-- セキュリティ考慮事項の遵守
-- プロンプトの継続的改善
-- チーム開発時の標準化
+- API 키의 적절한 관리(배포 시)
+- 보안 고려 사항 준수
+- 프롬프트의 지속적인 개선
+- 팀 개발 시 표준화
 
-## 🔄 応用・発展
+## 🔄 응용 · 발전
 
-### 機能拡張アイデア
+### 향상된 기능 아이디어
 
-1. **多言語対応**: 中国語・韓国語翻訳
-2. **音声入力**: Web Speech API 統合
-3. **履歴機能**: LocalStorage 活用
-4. **API 管理**: 使用量制限・キー管理
+1. **다국어 대응**: 중국어·한국어 번역
+2. **오디오 입력**: Web Speech API 통합
+3. **이력 기능**: LocalStorage 활용
+4. **API 관리**: 사용량 제한 및 키 관리
 
-### 他プロジェクトへの応用
+### 다른 프로젝트에 적용
 
-- Web アプリケーション全般
-- API サーバー開発
-- データ処理ツール
-- 自動化スクリプト
+- 웹 애플리케이션 일반
+- API 서버 개발
+- 데이터 처리 도구
+- 자동화 스크립트
 
-## 📚 関連資料
+## 📚 관련 자료
 
-### このプロジェクトで参照
+### 이 프로젝트에서 참조
 
 - [../tmux_setup_guide.md](../tmux_setup_guide.md)
 - [../claude_code_basics.md](../claude_code_basics.md)
 - [../workflow_practice.md](../workflow_practice.md)
 
-### 外部リソース
+### 외부 리소스
 
-- [Next.js 公式ドキュメント](https://nextjs.org/docs)
-- [shadcn/ui コンポーネント](https://ui.shadcn.com/)
+- [Next.js 공식문서](https://nextjs.org/docs)
+- [shadcn/ui 컴포넌트](https://ui.shadcn.com/)
 - [OpenAI API](https://platform.openai.com/docs)
 - [Anthropic Claude API](https://docs.anthropic.com/)
 
 ---
 
-**🎯 実際のプロジェクトを通して、AI 協調開発の実践力を身につけましょう！**
+**🎯 실제 프로젝트를 통해 AI 협력 개발의 실천력을 습득합시다!**
 
-まずは [requirements_definition.md](requirements_definition.md) から始めて、段階的に学習を進めてください。
+먼저 [requirements_definition.md](requirements_definition.md)부터 시작하여 단계적으로 학습을 진행하십시오.
 
 ---
 
-最終更新: 2025-01-28 19:05:00 JST
+최종 업데이트: 2025-05-28 19:05:00 KST
