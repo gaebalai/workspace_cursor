@@ -17,7 +17,7 @@ NC='\033[0m' # No Color
 # 프로젝트 루트 확인
 if [ ! -f ".cursorrules" ]; then
     echo -e "${RED}오류: 프로젝트 루트에서 실행해주세요${NC}"
-    echo "사용법: cd SampleCursorProject_NEW && bash setup_cursor_environment.sh"
+    echo "사용법: cd SampleCursorProject && bash setup_cursor_environment.sh"
     exit 1
 fi
 
@@ -134,7 +134,7 @@ if [ ! -f ".cursor/rules/global.mdc" ]; then
         echo "description: Cursor 초보자를 위한 학습 프로젝트의 통합 규칙. gaebalai/cursorrules v2 기반 + 프로젝트 고유 규칙" >> .cursor/rules/global.mdc
         echo "---" >> .cursor/rules/global.mdc
         echo "" >> .cursor/rules/global.mdc
-        echo "<!-- Description: Cursor 초보자를 위한 학습 프로젝트의 기본 규칙. 일본어 지원, 보안 우선, 문서 최종 업데이트 시간 자동 기록 포함. -->" >> .cursor/rules/global.mdc
+        echo "<!-- Description: Cursor 초보자를 위한 학습 프로젝트의 기본 규칙. 한국어 지원, 보안 우선, 문서 최종 업데이트 시간 자동 기록 포함. -->" >> .cursor/rules/global.mdc
         echo "" >> .cursor/rules/global.mdc
         cat .cursorrules >> .cursor/rules/global.mdc
         echo -e "${GREEN}✓ Project Rules 설정을 생성했습니다${NC}"

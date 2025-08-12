@@ -6,7 +6,7 @@
 
 set -e
 
-echo "🚀 SampleCursorProject_NEW 전체 환경 설정 시작..."
+echo "🚀 SampleCursorProject 전체 환경 설정 시작..."
 
 # 프로젝트 루트 디렉토리 검색
 PROJECT_ROOT="$(cd "$(dirname "$0")" && pwd)"

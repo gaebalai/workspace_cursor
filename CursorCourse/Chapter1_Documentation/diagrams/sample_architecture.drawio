@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram name="System Architecture" id="cursor-demo-architecture">
-        <mxGraphModel dx="739" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="948" dy="829" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -82,7 +82,7 @@
                 <mxCell id="legend2" value="API / 서비스" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" parent="1" vertex="1">
                     <mxGeometry x="90" y="715" width="180" height="20" as="geometry"/>
                 </mxCell>
-                <mxCell id="legend3" value="AI モデル" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6ffcc;strokeColor=#36393d;fontSize=10;" parent="1" vertex="1">
+                <mxCell id="legend3" value="AI모델&amp;nbsp;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6ffcc;strokeColor=#36393d;fontSize=10;" parent="1" vertex="1">
                     <mxGeometry x="90" y="740" width="180" height="20" as="geometry"/>
                 </mxCell>
             </root>
